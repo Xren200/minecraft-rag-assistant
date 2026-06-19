@@ -343,9 +343,9 @@ def grade_hallucination(documents: List[Document], generation: str) -> bool:
     return bool(re.search(r"\bYES\b", result))
 
 
-answer_grader_prompt_template = """Tu es un évaluateur de réponse.
+answer_grader_prompt_template = """Tu es un évaluateur de réponse pour un assistant dédié au jeu Minecraft.
 
-Ta tâche est de vérifier si la réponse répond réellement à la question de l'utilisateur.
+Ta tâche est de vérifier si la réponse répond réellement à la question de l'utilisateur, EN PARTANT DU PRINCIPE que la question porte toujours sur le jeu Minecraft (même si ce n'est pas précisé).
 
 Règles importantes :
 Si la question demande un élément précis, la réponse doit identifier cet élément précis, et non un élément simplement lié.
